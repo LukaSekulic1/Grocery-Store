@@ -1,7 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const Node = require('../models/nodes'); 
-const User = require('../models/users'); 
+const Node = require('../models/nodes.model'); 
+const User = require('../models/users.model'); 
 const nodesData = require('./nodes.json');
 const usersData = require('./users.json'); 
 
