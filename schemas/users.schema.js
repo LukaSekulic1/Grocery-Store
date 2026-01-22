@@ -1,6 +1,6 @@
-const { body } = require('express-validator');
+const { body, param } = require('express-validator');
 
-const registerSchema = [
+const createUserSchema = [
     body('firstName')
         .trim()
         .notEmpty().withMessage('First name is required')
@@ -27,7 +27,8 @@ const registerSchema = [
         .notEmpty().withMessage('Role is required')
         .isIn(['EMPLOYEE', 'MANAGER']).withMessage('Role must be either EMPLOYEE or MANAGER'),
     body('node')
-        .optional({ checkFalsy: true })
+        .trim()
+        .notEmpty().withMessage('Node is required')
         .isMongoId().withMessage('Node must be a valid MongoDB ID'),
 ];
 
@@ -46,7 +47,47 @@ const loginSchema = [
         .matches(/[0-9]/).withMessage('Password must contain at least one number')
 ]
 
+const updateUserSchema = [
+    param('id')
+        .notEmpty().withMessage('User ID is required')
+        .isMongoId().withMessage('User ID must be a valid MongoDB ID'),
+    body('firstName')
+        .optional()
+        .trim()
+        .notEmpty().withMessage('First name cannot be empty')
+        .isLength({ max: 50 }).withMessage('First name cannot exceed 50 characters'),
+    body('lastName')
+        .optional()
+        .trim()
+        .notEmpty().withMessage('Last name cannot be empty')
+        .isLength({ max: 50 }).withMessage('Last name cannot exceed 50 characters'),
+    body('email')
+        .optional()
+        .trim()
+        .notEmpty().withMessage('Email cannot be empty')
+        .isEmail().withMessage('Invalid email format')
+        .normalizeEmail()
+        .isLength({ max: 100 }).withMessage('Email cannot exceed 100 characters'),
+    body('role')
+        .optional()
+        .trim()
+        .toUpperCase()
+        .notEmpty().withMessage('Role cannot be empty')
+        .isIn(['EMPLOYEE', 'MANAGER']).withMessage('Role must be either EMPLOYEE or MANAGER'),
+    body('node')
+        .optional()
+        .isMongoId().withMessage('Node must be a valid MongoDB ID'),
+];
+
+const paramIdSchema = [
+    param('id')
+        .notEmpty().withMessage('User ID is required')
+        .isMongoId().withMessage('User ID must be a valid MongoDB ID'),
+];
+
 module.exports = {
-    registerSchema,
-    loginSchema
+    createUserSchema,
+    loginSchema,
+    updateUserSchema,
+    paramIdSchema
 };

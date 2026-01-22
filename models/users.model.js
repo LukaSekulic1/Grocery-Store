@@ -27,7 +27,7 @@ const userSchema = new mongoose.Schema({
   node: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "nodes",
-    default: null
+    required: true
 },
 });
 
