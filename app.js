@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const userAPI = require('./routes/users.routes');
+const nodeAPI = require('./routes/nodes.routes');
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.use(function (req, res, next) {
 });
 
 app.use('/api/users', userAPI);
+app.use('/api/nodes', nodeAPI);
 
 app.use((err, _req, res, _next) => {
   console.error('Error:', err);
