@@ -1,21 +1,8 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const userAPI = require('./routes/users.routes');
 const nodeAPI = require('./routes/nodes.routes');
 
 const app = express();
-
-const databaseString = process.env.DATABASE_URL;
-mongoose.connect(databaseString);
-
-mongoose.connection.once('open', function(){
-    console.log("Success: connect mongoose");
-});
-
-mongoose.connection.on('error', error => {
-    console.log("Error: ", error);
-});
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

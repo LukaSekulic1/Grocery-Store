@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -21,7 +22,10 @@
   },
   "homepage": "https://github.com/LukaSekulic1/Grocery-Store#readme",
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "@shelf/jest-mongodb": "^6.0.2",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -30,5 +34,9 @@
     "express-validator": "^7.3.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.1.5"
+  },
+  "jest": {
+    "preset": "@shelf/jest-mongodb",
+    "setupFilesAfterEnv": ["./jest.setup.js"]
   }
 }
