@@ -268,5 +268,41 @@
     "passwordHash": "$2b$10$uCie4gp97D/xFbPTBl5ESewDs/m5.nZwbG8mg68tFAalya0R9VEa6",
     "role": "EMPLOYEE",
     "node": "64f000000000000000000012"
+  },
+  {
+    "_id": "65a000000000000000000031",
+    "firstName": "Zoran",
+    "lastName": "Petrović",
+    "email": "zoran.petrovic@example.com",
+    "passwordHash": "$2b$10$uCie4gp97D/xFbPTBl5ESewDs/m5.nZwbG8mg68tFAalya0R9VEa6",
+    "role": "EMPLOYEE",
+    "node": "64f000000000000000000004"
+  },
+  {
+    "_id": "65a000000000000000000032",
+    "firstName": "Marija",
+    "lastName": "Savić",
+    "email": "marija.savić@example.com",
+    "passwordHash": "$2b$10$uCie4gp97D/xFbPTBl5ESewDs/m5.nZwbG8mg68tFAalya0R9VEa6",
+    "role": "MANAGER",
+    "node": "64f000000000000000000008"
+  },
+  {
+    "_id": "65a000000000000000000033",
+    "firstName": "Ana",
+    "lastName": "Milutinović",
+    "email": "ana.milutinovic@example.com",
+    "passwordHash": "$2b$10$uCie4gp97D/xFbPTBl5ESewDs/m5.nZwbG8mg68tFAalya0R9VEa6",
+    "role": "EMPLOYEE",
+    "node": "64f000000000000000000009"
+  },
+  {
+    "_id": "65a000000000000000000034",
+    "firstName": "Luka",
+    "lastName": "Kovačević",
+    "email": "luka.kovacevic@example.com",
+    "passwordHash": "$2b$10$uCie4gp97D/xFbPTBl5ESewDs/m5.nZwbG8mg68tFAalya0R9VEa6",
+    "role": "MANAGER",
+    "node": "64f000000000000000000009"
   }
 ]

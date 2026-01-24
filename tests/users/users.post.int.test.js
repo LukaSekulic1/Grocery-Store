@@ -2,11 +2,12 @@ const {
     setupTestDatabase, 
     teardownTestDatabase, 
     getTestUsers,
-    nodesData,
-    app
-} = require('./testHelpers');
+    app,
+    getDescendantNodeId,
+    getOutsideNodeId
+} = require('../testHelpers');
 const request = require('supertest');
-const User = require('../models/users.model');
+const User = require('../../models/users.model');
 
 let manager;
 let employee;
@@ -53,7 +54,7 @@ describe('POST /api/users', () => {
     });
 
     it('should let manager create a user in a descendant node', async () => {
-        const descendantNodeId = nodesData.find(n => n.hierarchyPath.includes(manager.node.toString()) && n._id !== manager.node.toString())._id;
+       const descendantNodeId = getDescendantNodeId(manager.node);
 
         const newUser = {
             firstName: 'Descendant User',
@@ -187,7 +188,7 @@ describe('POST /api/users', () => {
     });
 
     it('should return 403 if manager tries to create user outside their node hierarchy', async () => {
-        const otherNodeId = nodesData.find(n => !n.hierarchyPath.includes(manager.node.toString()))._id;
+        const otherNodeId = getOutsideNodeId(manager.node);
 
         const newUser = {
             firstName: 'Unauthorized Node User',
@@ -229,3 +230,65 @@ describe('POST /api/users', () => {
     });
 });
 
+describe("POST /api/users/login", () => {
+    it("should login user with correct credentials", async () => {
+        const loginData = {
+            email: employee.email,
+            password: employee.password
+        };
+
+        const response = await request(app)
+            .post('/api/users/login')
+            .send(loginData)
+            .expect(200);
+
+        expect(response.body.success).toBe(true);
+        expect(response.body).toHaveProperty('token');
+    });
+
+    it("should return 401 for incorrect password", async () => {
+        const loginData = {
+            email: employee.email,
+            password: 'WrongPass123'
+        };
+
+        const response = await request(app)
+            .post('/api/users/login')
+            .send(loginData)
+            .expect(401);
+
+        expect(response.body.success).toBe(false);
+        expect(response.body.message).toBe('Invalid email or password');
+    });
+
+    it("should return 401 for non-existent email", async () => {
+        const loginData = {
+            email: 'nonexistent@example.com',
+            password: 'SomePass123'
+        };
+
+        const response = await request(app)
+            .post('/api/users/login')
+            .send(loginData)
+            .expect(401);
+
+        expect(response.body.success).toBe(false);
+        expect(response.body.message).toBe('Invalid email or password');
+    });
+
+    it("should return 400 when email is invalid format", async () => {
+        const loginData = {
+            email: 'invalidemail',
+            password: 'SomePass123'
+        };
+
+        const response = await request(app)
+            .post('/api/users/login')
+            .send(loginData)
+            .expect(400);
+
+            
+        expect(response.body.success).toBe(false);
+        expect(response.body.errors[0].msg).toBe('Invalid email format');
+    });
+});

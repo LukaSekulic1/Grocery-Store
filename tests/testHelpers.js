@@ -33,20 +33,70 @@ const getTestUsers = async () => {
     const managerToken = await loginUser('jovana.nikolic@example.com', 'Pass1234');
     const employeeToken = await loginUser('jelena.pavlovic@example.com', 'Pass1234');
     
-    const manager = await User.findOne({ email: 'jovana.nikolic@example.com' });
-    const employee = await User.findOne({ email: 'jelena.pavlovic@example.com' });
+    const manager = await User.findOne({ email: 'jovana.nikolic@example.com' }).lean();
+    const employee = await User.findOne({ email: 'jelena.pavlovic@example.com' }).lean();
 
     return {
         manager: {
-            ...manager._doc,
-            token: managerToken
+            ...manager,
+            token: managerToken,
+            password: 'Pass1234'
         },
         employee: {
             ...employee,
-            token: employeeToken
+            token: employeeToken,
+            password: 'Pass1234'
         }
     };
 };
+
+const getUserInSameNode = async (nodeId, excludeIds = []) => {
+    return await User.findOne({ 
+        node: nodeId, 
+        _id: { $nin: excludeIds } 
+    });
+};
+
+const getDescendantNodeId = (nodeId) => {
+    return nodesData.find(n => 
+        n.hierarchyPath.includes(nodeId.toString()) && 
+        n._id !== nodeId.toString()
+    )?._id;
+};
+
+const getUserInDescendantNode = async (nodeId, filters = {}) => {
+    const descendantNodeId = getDescendantNodeId(nodeId);
+    if (!descendantNodeId) return null;
+    
+    return await User.findOne({ 
+        node: descendantNodeId,
+        ...filters
+    });
+};
+
+const getOutsideNodeId = (nodeId) => {
+    return nodesData.find(n => 
+        !n.hierarchyPath.includes(nodeId.toString()) && 
+        n._id.toString() !== nodeId.toString()
+    )?._id;
+};
+
+const getUserOutsideHierarchy = async (nodeId, excludeIds = []) => {
+    const outsideNodeId = getOutsideNodeId(nodeId);
+    if (!outsideNodeId) return null;
+    
+    return await User.findOne({ 
+        node: outsideNodeId,
+        _id: { $nin: excludeIds }
+    });
+};
+
+const getDescendantNodeIds = (nodeId) => {
+    return nodesData
+        .filter(n => n.hierarchyPath.includes(nodeId.toString()))
+        .map(n => n._id);
+};
+
 
 module.exports = {
     loginUser,
@@ -55,5 +105,11 @@ module.exports = {
     getTestUsers,
     usersData,
     nodesData,
-    app
+    app,
+    getUserInSameNode,
+    getDescendantNodeId,
+    getUserInDescendantNode,
+    getOutsideNodeId,
+    getUserOutsideHierarchy,
+    getDescendantNodeIds
 };
