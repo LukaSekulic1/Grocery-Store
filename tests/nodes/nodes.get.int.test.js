@@ -33,7 +33,6 @@ describe("GET /api/nodes/:nodeId/employees", () => {
 
         expect(response.body.success).toBe(true);
         expect(Array.isArray(response.body.data)).toBe(true);
-        console.log(response.body.data);
         response.body.data.forEach(user => {
             expect(user.node).toBe(manager.node.toString());
         });
